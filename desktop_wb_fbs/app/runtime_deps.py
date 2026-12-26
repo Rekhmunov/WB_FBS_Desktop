@@ -83,10 +83,6 @@ def ensure_runtime_deps(status: StatusCb = None) -> List[str]:
 
     Already-installed packages are skipped (no pip call).
     """
-    # Packaged exe already contains the modules. ``sys.executable -m pip``
-    # would relaunch the windowed program instead of installing anything.
-    if getattr(sys, "frozen", False):
-        return []
     missing = missing_soft_deps()
     if not missing:
         return []

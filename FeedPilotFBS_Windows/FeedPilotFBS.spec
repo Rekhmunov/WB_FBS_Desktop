@@ -9,7 +9,11 @@ import os
 from PyInstaller.utils.hooks import collect_all, collect_data_files
 
 SPEC_DIR = os.path.abspath(SPECPATH)
-ROOT = os.path.abspath(os.path.join(SPEC_DIR, "..", "desktop_wb_fbs"))
+# Build from a private copy so desktop_wb_fbs/ stays untouched.
+ROOT = os.path.abspath(
+    os.environ.get("FEEDPILOT_BUILD_ROOT")
+    or os.path.join(SPEC_DIR, "_build_src")
+)
 ICON = os.path.join(SPEC_DIR, "FeedPilotFBS.ico")
 
 datas = [

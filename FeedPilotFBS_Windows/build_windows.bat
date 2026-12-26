@@ -29,8 +29,15 @@ if errorlevel 1 (
 
 if exist "%~dp0dist" rmdir /s /q "%~dp0dist"
 if exist "%~dp0build" rmdir /s /q "%~dp0build"
+if exist "%~dp0_build_src" rmdir /s /q "%~dp0_build_src"
+
+echo Копия исходников только для сборки. Папка desktop_wb_fbs не меняется.
+mkdir "%~dp0_build_src"
+xcopy /e /i /y "%~dp0..\desktop_wb_fbs\*" "%~dp0_build_src\" >nul
+xcopy /e /i /y "%~dp0runtime-src\*" "%~dp0_build_src\" >nul
 
 echo Сборка...
+set "FEEDPILOT_BUILD_ROOT=%~dp0_build_src"
 python -m PyInstaller --noconfirm --distpath "%~dp0dist" --workpath "%~dp0build" "%~dp0FeedPilotFBS.spec"
 if errorlevel 1 (
   echo Сборка не удалась.

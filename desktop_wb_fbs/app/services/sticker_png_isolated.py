@@ -17,36 +17,8 @@ from typing import Any, Dict, List, Optional
 
 
 def _repo_root() -> Path:
-    # Frozen exe: modules live inside the bundle, cwd is the program folder.
-    if getattr(sys, "frozen", False):
-        from app.paths import program_dir
-
-        return program_dir()
     # app/services/sticker_png_isolated.py -> desktop_wb_fbs/
     return Path(__file__).resolve().parents[2]
-
-
-def sticker_job_command(job_path: str, result_path: str) -> List[str]:
-    """Argv for the isolated sticker child.
-
-    A frozen exe cannot run ``python -c``; the same executable handles
-    ``--feedpilot-sticker-job`` before the Qt window starts (see ``run.py``).
-    """
-    if getattr(sys, "frozen", False):
-        return [
-            sys.executable,
-            "--feedpilot-sticker-job",
-            str(job_path),
-            str(result_path),
-        ]
-    root = str(_repo_root())
-    code = (
-        "import sys; "
-        "sys.path.insert(0, {root!r}); "
-        "from app.services.sticker_png_isolated import run_job_file; "
-        "run_job_file({job!r}, {out!r})"
-    ).format(root=root, job=str(job_path), out=str(result_path))
-    return [sys.executable, "-c", code]
 
 
 def _persist_chunk_worker(
@@ -209,7 +181,12 @@ def fetch_png_chunk_isolated(
 
     root = str(_repo_root())
     # Child imports only WB client + disk cache — no Qt, no main UI process.
-    cmd = sticker_job_command(str(job_path), str(result_path))
+    code = (
+        "import sys; "
+        "sys.path.insert(0, {root!r}); "
+        "from app.services.sticker_png_isolated import run_job_file; "
+        "run_job_file({job!r}, {out!r})"
+    ).format(root=root, job=str(job_path), out=str(result_path))
 
     env = os.environ.copy()
     py_path = env.get("PYTHONPATH", "")
@@ -230,7 +207,7 @@ def fetch_png_chunk_isolated(
     exit_code = -1
     try:
         completed = subprocess.run(
-            cmd,
+            [sys.executable, "-c", code],
             cwd=root,
             env=env,
             timeout=timeout_sec,

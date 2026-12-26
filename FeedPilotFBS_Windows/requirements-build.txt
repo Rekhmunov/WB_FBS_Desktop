@@ -1,0 +1,13 @@
+# Build pins for a Windows 7+ portable folder.
+# Python 3.8.10 x64 on the build machine. PyInstaller 5.13 keeps the Win7 bootloader.
+PyQt5==5.15.10
+PyQt5-sip==12.13.0
+PyQt5-Qt5==5.15.2
+PyQtWebEngine==5.15.6
+PyQtWebEngine-Qt5==5.15.2
+backports.zoneinfo>=0.2.1
+tzdata>=2024.1
+certifi>=2024.2.2
+pymupdf==1.24.10
+pyinstaller==5.13.2
+pyinstaller-hooks-contrib==2024.8

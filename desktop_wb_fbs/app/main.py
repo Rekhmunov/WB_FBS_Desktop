@@ -229,6 +229,13 @@ def run() -> int:
                 diag_write("app.deps.ok", packages=[])
                 return
             names = ", ".join(n for n, _ in missing)
+            if getattr(sys, "frozen", False):
+                diag_write("app.deps.missing_frozen", missing=[n for n, _ in missing])
+                win.statusBar().showMessage(
+                    "В программе нет модуля: {}".format(names),
+                    8000,
+                )
+                return
             win.statusBar().showMessage(
                 "Установка зависимостей: {}…".format(names)
             )

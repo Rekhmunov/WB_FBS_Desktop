@@ -7,7 +7,9 @@ from typing import List
 
 from PyQt5.QtGui import QFont, QFontDatabase
 
-_FONTS_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+from app.paths import bundled_dir
+
+_FONTS_DIR = bundled_dir() / "app" / "assets" / "fonts"
 _LOADED = False
 _FAMILY_BODY = "Inter"
 _FAMILY_DISPLAY = "Inter Display"

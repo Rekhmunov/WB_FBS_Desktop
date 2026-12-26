@@ -134,7 +134,19 @@ def main() -> int:
         return 1
 
 
+def _run_sticker_job_if_requested() -> bool:
+    """Isolated WB sticker download. Must run before Qt starts."""
+    if len(sys.argv) >= 4 and sys.argv[1] == "--feedpilot-sticker-job":
+        from app.services.sticker_png_isolated import run_job_file
+
+        run_job_file(sys.argv[2], sys.argv[3])
+        return True
+    return False
+
+
 if __name__ == "__main__":
     multiprocessing.freeze_support()
+    if _run_sticker_job_if_requested():
+        sys.exit(0)
     _hide_windows_console()
     sys.exit(main())

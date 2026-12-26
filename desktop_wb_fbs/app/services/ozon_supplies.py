@@ -12,7 +12,10 @@ import secrets
 import time
 from datetime import datetime
 from typing import Any, Callable, Dict, List, Optional, Set
-from zoneinfo import ZoneInfo
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # Python 3.8
+    from backports.zoneinfo import ZoneInfo  # type: ignore
 
 from app.db import Database
 from app.ozon import (

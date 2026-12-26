@@ -36,6 +36,20 @@ def program_dir() -> Path:
     return Path(__file__).resolve().parent.parent
 
 
+def bundled_dir() -> Path:
+    """Root that holds packaged files (``app/assets`` and Python modules).
+
+    A PyInstaller build unpacks these under ``sys._MEIPASS`` (``_internal``
+    in a one-folder build). Source runs use the program folder.
+    """
+    if getattr(sys, "frozen", False):
+        meipass = getattr(sys, "_MEIPASS", None)
+        if meipass:
+            return Path(str(meipass))
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent
+
+
 def legacy_app_data_dir() -> Path:
     """Historical location under AppData / XDG (never deleted by us)."""
     override = str(os.environ.get("FEEDPILOT_LEGACY_DATA_DIR") or "").strip()

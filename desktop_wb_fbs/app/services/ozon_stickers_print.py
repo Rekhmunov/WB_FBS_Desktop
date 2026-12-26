@@ -43,6 +43,12 @@ def ensure_pymupdf(progress: ProgressCb = None) -> None:
     if _try_import_pymupdf():
         _pymupdf_ready = True
         return
+    import sys
+
+    if getattr(sys, "frozen", False):
+        raise RuntimeError(
+            "В программе нет модуля pymupdf, печать стикеров Ozon недоступна."
+        )
     emit_label_progress(
         progress,
         "Установка pymupdf (нужен для листа стикеров)…",

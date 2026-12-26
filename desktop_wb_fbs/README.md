@@ -76,10 +76,12 @@ desktop_wb_fbs/
 
 ## Сборка под Windows
 
+Готовая программа без установленного Python — в отдельной папке [`FeedPilotFBS_Windows`](../FeedPilotFBS_Windows/README.md): запуск через `FeedPilot FBS.exe`.
+
+Пересборка на Windows (Python нужен только там):
+
 1. Python 3.8.10 x64 на машине сборки.  
-2. `pip install -r requirements.txt pyinstaller`  
-3. `pyinstaller --noconfirm FeedPilotFBS.spec`  
-4. Code Signing + Inno Setup → установщик.
+2. `FeedPilotFBS_Windows\build_windows.bat`
 
 ## Важно
 
